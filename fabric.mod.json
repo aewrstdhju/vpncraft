@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "vpncraft",
+	"version": "${version}",
+	"name": "VPNCraft",
+	"description": "Сатирический симулятор ограничений и обхода блокировок: телефон с 23 вымышленными приложениями, VPN-слоты и SIM-коины.",
+	"authors": [
+		"VPNCraft Team"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/vpncraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.vpncraft.VpnCraft"
+		],
+		"client": [
+			"com.vpncraft.client.VpnCraftClient"
+		]
+	},
+	"mixins": [],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
