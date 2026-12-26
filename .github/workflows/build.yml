@@ -21,7 +21,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14.9'
+          gradle-version: '9.4.1'
 
       # No gradlew/wrapper is committed (it can't be generated without network
       # access to services.gradle.org), so this step runs the Gradle version
