@@ -58,7 +58,8 @@ public final class QuestCommand {
 		return builder.buildFuture();
 	}
 
-	private static int execute(com.mojang.brigadier.context.CommandContext<ServerCommandSource> context) {
+	private static int execute(com.mojang.brigadier.context.CommandContext<ServerCommandSource> context)
+			throws com.mojang.brigadier.exceptions.CommandSyntaxException {
 		ServerPlayerEntity player = EntityArgumentType.getPlayer(context, "player");
 		String categoryName = StringArgumentType.getString(context, "category").toUpperCase();
 		String stageName = StringArgumentType.getString(context, "stage").toUpperCase();

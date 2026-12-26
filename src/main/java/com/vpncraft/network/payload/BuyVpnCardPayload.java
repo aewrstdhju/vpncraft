@@ -2,6 +2,7 @@ package com.vpncraft.network.payload;
 
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.util.Identifier;
 
@@ -20,9 +21,9 @@ public record BuyVpnCardPayload(String vpnTypeName, boolean flex, String categor
 			new CustomPayload.Id<>(Identifier.of(VpnCraft.MOD_ID, "buy_vpn_card"));
 
 	public static final PacketCodec<RegistryByteBuf, BuyVpnCardPayload> CODEC = PacketCodec.tuple(
-			PacketCodec.STRING, BuyVpnCardPayload::vpnTypeName,
+			PacketCodecs.STRING, BuyVpnCardPayload::vpnTypeName,
 			PacketCodec.of((value, buf) -> buf.writeBoolean(value), buf -> buf.readBoolean()), BuyVpnCardPayload::flex,
-			PacketCodec.STRING, BuyVpnCardPayload::categoryName,
+			PacketCodecs.STRING, BuyVpnCardPayload::categoryName,
 			BuyVpnCardPayload::new
 	);
 

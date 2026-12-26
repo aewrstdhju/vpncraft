@@ -2,6 +2,7 @@ package com.vpncraft.network.payload;
 
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.util.Identifier;
 
@@ -23,8 +24,8 @@ public record ConnectVpnPayload(int inventorySlot, String appId) implements Cust
 			new CustomPayload.Id<>(Identifier.of(VpnCraft.MOD_ID, "connect_vpn"));
 
 	public static final PacketCodec<RegistryByteBuf, ConnectVpnPayload> CODEC = PacketCodec.tuple(
-			PacketCodec.VAR_INT, ConnectVpnPayload::inventorySlot,
-			PacketCodec.STRING, ConnectVpnPayload::appId,
+			PacketCodecs.VAR_INT, ConnectVpnPayload::inventorySlot,
+			PacketCodecs.STRING, ConnectVpnPayload::appId,
 			ConnectVpnPayload::new
 	);
 
