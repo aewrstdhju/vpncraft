@@ -51,7 +51,7 @@ public class VpnCardItem extends Item {
 	}
 
 	@Override
-	public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType tooltipType) {
+	public void appendTooltip(ItemStack stack, Item.TooltipContext context, List<Text> tooltip, TooltipType tooltipType) {
 		tooltip.add(Text.translatable("tooltip.vpncraft.vpn_duration", type.durationTicks() / 20 / 60)
 				.formatted(Formatting.GRAY));
 		flexCategory.ifPresent(category -> tooltip.add(

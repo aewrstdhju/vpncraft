@@ -41,7 +41,7 @@ public final class PhoneState {
 			Codec.INT.fieldOf("phone_tier").orElse(1).forGetter(PhoneState::phoneTier),
 			QUEST_PROGRESS_CODEC.fieldOf("quest_progress").orElse(Map.of()).forGetter(PhoneState::questProgressView)
 	).apply(instance, (coins, slots, tier, questProgress) ->
-			new PhoneState(coins, new ArrayList<>(slots), tier, new EnumMap<>(questProgress))));
+			new PhoneState(coins, new ArrayList<>(slots), tier, questProgress)));
 
 	private int simCoins;
 	private final List<VpnSlot> slots;
@@ -52,7 +52,13 @@ public final class PhoneState {
 		this.simCoins = simCoins;
 		this.slots = new ArrayList<>(slots);
 		this.phoneTier = phoneTier;
-		this.questProgress = new EnumMap<>(questProgress);
+		// EnumMap's Map-copy constructor throws IllegalArgumentException for a
+		// plain (non-EnumMap) *empty* map, since it can't infer the key type from
+		// an empty keySet — which is exactly what Codec "orElse" defaults (e.g.
+		// Map.of()) hand us when a player's quest_progress field is absent. Build
+		// the EnumMap via the Class constructor instead, which is empty-safe.
+		this.questProgress = new EnumMap<>(AppCategory.class);
+		this.questProgress.putAll(questProgress);
 	}
 
 	public static PhoneState createDefault() {
